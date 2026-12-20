@@ -2520,8 +2520,8 @@ bool nso_host_oe_is_initialized(void) {
 }
 
 nn_settings_language_code nso_host_oe_get_desired_language(void) {
-    nn_settings_language_code code = { .code = "en-US" };
-    fprintf(stderr, "[hle] nn::oe::GetDesiredLanguage: returning 'en-US'\n");
+    nn_settings_language_code code = { .code = "ko" };
+    fprintf(stderr, "[hle] nn::oe::GetDesiredLanguage: returning 'ko'\n");
     return code;
 }
 
