@@ -30,6 +30,10 @@ jobs:
         run: |
           export ANDROID_SDK_ROOT="$ANDROID_HOME"
           export ANDROID_NDK_ROOT="$ANDROID_SDK_ROOT/ndk/27.2.12479018"
+          # glibc hides POSIX nanosleep under strict -std=c11; expose POSIX.1-2008 for the host compile.
+          printf '#!/bin/sh\nexec clang -D_POSIX_C_SOURCE=200809L "$@"\n' > "$RUNNER_TEMP/host-clang"
+          chmod +x "$RUNNER_TEMP/host-clang"
+          export HOST_CC="$RUNNER_TEMP/host-clang"
           FFRS_APK_NAME="FFRS-custom-ko.apk" bash scripts/android/build_game_window_apk.sh
 
       - name: Upload APK artifact
